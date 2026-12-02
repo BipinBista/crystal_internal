@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-inherit="mail.Chatter" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o-mail-Chatter-content')]/t/t[1]" position="before">
+            <t t-if="chatterPinnedMessages.length and !messageSearch.searching and !messageSearch.searched">
+                <div class="o-chatter-PinnedStrip d-print-none">
+                    <div class="o-chatter-PinnedStrip-title text-muted small fw-bold px-2 pt-2">
+                        <i class="fa fa-thumb-tack me-1" role="img" aria-label="Pinned"/>
+                        Pinned messages
+                    </div>
+                    <t t-foreach="chatterPinnedMessages" t-as="pinnedMessage" t-key="pinnedMessage.id">
+                        <div
+                            class="o-chatter-PinnedStrip-item d-flex align-items-start gap-2 px-2 py-1 cursor-pointer"
+                            t-on-click="() => this.onClickPinnedMessage(pinnedMessage)"
+                        >
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="small fw-semibold text-truncate">
+                                    <t t-esc="pinnedMessage.author?.name or pinnedMessage.email_from"/>
+                                    <span class="text-muted fw-normal ms-1" t-out="pinnedMessage.dateShort"/>
+                                </div>
+                                <div class="o-chatter-PinnedStrip-body small text-muted" t-out="pinnedMessage.previewText"/>
+                            </div>
+                            <button
+                                t-if="pinnedMessage.can_chatter_unpin"
+                                type="button"
+                                class="btn btn-link btn-sm text-action flex-shrink-0 p-0"
+                                title="Unpin"
+                                aria-label="Unpin"
+                                t-on-click="(ev) => this.onUnpinPinnedMessage(ev, pinnedMessage)"
+                            >
+                                <i class="fa fa-times"/>
+                            </button>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </xpath>
+    </t>
+
+</templates>

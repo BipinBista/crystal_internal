@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="bista_so_component_availability.ComponentAvailabilityPopover">
+        <div class="p-3 bista_so_component_popover" style="min-width: 520px; max-width: 640px;">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <strong class="text-truncate">Components</strong>
+                <button type="button" class="btn-close" aria-label="Close" t-on-click="props.close"/>
+            </div>
+            <div class="table-responsive" style="max-height: 320px;">
+                <table class="table table-sm table-hover mb-0 o_list_table">
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th class="text-end">Required</th>
+                            <th class="text-end">On hand</th>
+                            <th class="text-end">Available</th>
+                            <th class="text-end">Forecast</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="props.data.components" t-as="row" t-key="row.product_id">
+                            <tr>
+                                <td>
+                                    <div t-esc="row.name"/>
+                                    <small class="text-muted" t-if="row.default_code" t-esc="row.default_code"/>
+                                    <span t-if="row.is_subassembly" class="badge text-bg-secondary ms-1">Sub-assembly</span>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <t t-esc="row.qty_required"/>
+                                    <small class="text-muted" t-esc="row.uom_name"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-if="row.is_untracked">—</t>
+                                    <t t-else="" t-esc="row.qty_on_hand"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-if="row.is_untracked">—</t>
+                                    <t t-else="" t-esc="row.qty_free"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-if="row.is_untracked">—</t>
+                                    <t t-else="" t-esc="row.qty_forecast"/>
+                                </td>
+                                <td>
+                                    <span t-attf-class="badge text-bg-{{ row.status === 'available' ? 'success' : row.status === 'partial' ? 'warning' : 'danger' }}">
+                                        <t t-if="row.is_untracked">Not tracked</t>
+                                        <t t-elif="row.status === 'available'">Available</t>
+                                        <t t-elif="row.status === 'partial'">Partial</t>
+                                        <t t-else="">Not available</t>
+                                    </span>
+                                    <div t-if="row.expected_date and row.status !== 'available'" class="small text-muted" t-esc="row.expected_date"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+            <div t-if="props.data.has_subassembly" class="mt-2 text-end">
+                <button type="button" class="btn btn-link btn-sm" t-on-click="onOpenBomOverview">
+                    <i class="fa fa-sitemap me-1"/>
+                    Open BOM Overview
+                </button>
+            </div>
+        </div>
+    </t>
+
+</templates>

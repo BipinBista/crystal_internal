@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-inherit="web.FileViewer" t-inherit-mode="extension">
+        <xpath expr="//iframe[@t-if='state.file.isPdf']" position="attributes">
+            <attribute name="t-if">state.file.isPdfLike</attribute>
+        </xpath>
+        <xpath expr="//video[@t-if='state.file.isVideo']" position="after">
+            <iframe t-if="state.file.isModel3d"
+                class="o-FileViewer-view w-100 h-100 border-0"
+                t-att-src="state.file.defaultSource"
+                title="3D model preview"/>
+        </xpath>
+    </t>
+
+</templates>

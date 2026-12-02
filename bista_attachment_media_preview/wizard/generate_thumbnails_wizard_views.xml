@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_attachment_generate_thumbnails_wizard" model="ir.ui.view">
+        <field name="name">attachment.generate.thumbnails.wizard.form</field>
+        <field name="model">attachment.generate.thumbnails.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate media thumbnails">
+                <group>
+                    <field name="only_missing"/>
+                    <field name="include_errors"/>
+                </group>
+                <footer>
+                    <button name="action_generate" type="object" string="Generate" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_attachment_generate_thumbnails_wizard" model="ir.actions.act_window">
+        <field name="name">Generate media thumbnails</field>
+        <field name="res_model">attachment.generate.thumbnails.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_attachment_generate_thumbnails"
+              name="Generate media thumbnails"
+              parent="base.menu_administration"
+              action="action_attachment_generate_thumbnails_wizard"
+              sequence="120"
+              groups="base.group_system"/>
+</odoo>

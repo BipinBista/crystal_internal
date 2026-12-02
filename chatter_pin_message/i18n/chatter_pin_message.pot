@@ -1,0 +1,55 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* chatter_pin_message
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-23 21:00+0000\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: chatter_pin_message
+#: model:ir.model.fields,field_description:chatter_pin_message.field_mail_message__pinned_by_id
+msgid "Pinned By"
+msgstr ""
+
+#. module: chatter_pin_message
+#: model:res.groups,name:chatter_pin_message.group_chatter_pin_manager
+msgid "Chatter Pin Manager"
+msgstr ""
+
+#. module: chatter_pin_message
+#: code:addons/chatter_pin_message/models/mail_message.py:0
+msgid "Only messages on a document thread can be pinned."
+msgstr ""
+
+#. module: chatter_pin_message
+#: code:addons/chatter_pin_message/models/mail_message.py:0
+msgid "You are not allowed to pin this message."
+msgstr ""
+
+#. module: chatter_pin_message
+#: code:addons/chatter_pin_message/models/mail_message.py:0
+msgid "This document already has the maximum number of pinned messages (%(max)s)."
+msgstr ""
+
+#. module: chatter_pin_message
+#: code:addons/chatter_pin_message/models/mail_message.py:0
+msgid "You are not allowed to unpin this message."
+msgstr ""
+
+#. module: chatter_pin_message
+#: code:addons/chatter_pin_message/models/mail_message.py:0
+msgid "Pinned message fields cannot be modified directly."
+msgstr ""
+
+#. module: chatter_pin_message
+#: code:addons/chatter_pin_message/models/mail_message.py:0
+msgid "%(user)s pinned a message."
+msgstr ""
+
+#. module: chatter_pin_message
+#: code:addons/chatter_pin_message/models/mail_message.py:0
+msgid "%(user)s unpinned a message."
+msgstr ""

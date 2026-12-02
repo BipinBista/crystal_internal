@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Template form (the variant form inherits it): Inventory tab, below Weight / Volume -->
+    <record id="product_template_form_view_bista_dimensions" model="ir.ui.view">
+        <field name="name">product.template.form.bista.dimensions</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='volume']" position="after">
+                <label for="bista_length" invisible="product_variant_count &gt; 1 and not is_product_variant"/>
+                <div class="o_row" name="bista_length" invisible="product_variant_count &gt; 1 and not is_product_variant">
+                    <field name="bista_length" class="oe_inline" style="max-width: 7rem;"/>
+                    <field name="bista_dimension_uom_name"/>
+                </div>
+                <label for="bista_width" invisible="product_variant_count &gt; 1 and not is_product_variant"/>
+                <div class="o_row" name="bista_width" invisible="product_variant_count &gt; 1 and not is_product_variant">
+                    <field name="bista_width" class="oe_inline" style="max-width: 7rem;"/>
+                    <field name="bista_dimension_uom_name"/>
+                </div>
+                <label for="bista_height" invisible="product_variant_count &gt; 1 and not is_product_variant"/>
+                <div class="o_row" name="bista_height" invisible="product_variant_count &gt; 1 and not is_product_variant">
+                    <field name="bista_height" class="oe_inline" style="max-width: 7rem;"/>
+                    <field name="bista_dimension_uom_name"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Variant quick-edit form (variants of multi-variant templates) -->
+    <record id="product_variant_easy_edit_view_bista_dimensions" model="ir.ui.view">
+        <field name="name">product.product.easy.edit.bista.dimensions</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_variant_easy_edit_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='weight']" position="inside">
+                <label for="bista_length"/>
+                <div class="d-flex">
+                    <field name="bista_length" class="oe_inline"/>
+                    <field name="bista_dimension_uom_name"/>
+                </div>
+                <label for="bista_width"/>
+                <div class="d-flex">
+                    <field name="bista_width" class="oe_inline"/>
+                    <field name="bista_dimension_uom_name"/>
+                </div>
+                <label for="bista_height"/>
+                <div class="d-flex">
+                    <field name="bista_height" class="oe_inline"/>
+                    <field name="bista_dimension_uom_name"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Lists: optional columns, hidden by default -->
+    <record id="product_template_tree_view_bista_dimensions" model="ir.ui.view">
+        <field name="name">product.template.list.bista.dimensions</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="uom_id" position="after">
+                <field name="bista_length" optional="hide" readonly="product_variant_count != 1"/>
+                <field name="bista_width" optional="hide" readonly="product_variant_count != 1"/>
+                <field name="bista_height" optional="hide" readonly="product_variant_count != 1"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_product_tree_view_bista_dimensions" model="ir.ui.view">
+        <field name="name">product.product.list.bista.dimensions</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_product_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="uom_id" position="after">
+                <field name="bista_length" optional="hide"/>
+                <field name="bista_width" optional="hide"/>
+                <field name="bista_height" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Search: "Missing dimensions" filter on templates and variants -->
+    <record id="product_template_search_view_bista_dimensions" model="ir.ui.view">
+        <field name="name">product.template.search.bista.dimensions</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <filter name="filter_to_sell" position="after">
+                <filter string="Missing Dimensions" name="bista_missing_dimensions"
+                        domain="[('type', '=', 'consu'), ('bista_has_dimensions', '=', False)]"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="product_search_form_view_bista_dimensions" model="ir.ui.view">
+        <field name="name">product.product.search.bista.dimensions</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_search_form_view"/>
+        <field name="arch" type="xml">
+            <filter name="filter_to_sell" position="after">
+                <filter string="Missing Dimensions" name="bista_missing_dimensions"
+                        domain="[('type', '=', 'consu'), ('bista_has_dimensions', '=', False)]"/>
+            </filter>
+        </field>
+    </record>
+
+</odoo>

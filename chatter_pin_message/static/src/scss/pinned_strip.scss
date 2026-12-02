@@ -1,0 +1,15 @@
+.o-chatter-PinnedStrip {
+    border-bottom: 1px solid var(--border-color, #dee2e6);
+    background-color: var(--o-view-background-color, #fff);
+
+    .o-chatter-PinnedStrip-item:hover {
+        background-color: var(--table-hover-bg, rgba(0, 0, 0, 0.04));
+    }
+
+    .o-chatter-PinnedStrip-body {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}

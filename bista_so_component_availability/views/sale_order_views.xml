@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_order_form_bista_component_availability" model="ir.ui.view">
+        <field name="name">sale.order.form.bista.component.availability</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']//list//widget[@name='qty_at_date_widget']" position="after">
+                <field name="bista_show_components" column_invisible="True"/>
+                <field name="bista_component_status" column_invisible="True"/>
+                <field name="bista_component_tooltip" column_invisible="True"/>
+                <widget name="bista_component_availability" width="100px"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//form//field[@name='product_uom_id']" position="after">
+                <field name="bista_show_components" invisible="1"/>
+                <field name="bista_component_status" invisible="1"/>
+                <field name="bista_component_tooltip" invisible="1"/>
+                <widget name="bista_component_availability"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

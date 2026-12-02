@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="bista_so_component_availability.ComponentAvailabilityWidget">
+        <div t-if="state.visible" class="d-inline-flex align-items-center gap-1" t-ref="anchor">
+            <span
+                t-att-class="'badge ' + badgeClass + ' cursor-pointer'"
+                t-att-title="state.tooltip"
+                t-esc="badgeLabel"
+                t-on-click="openPopover"
+            />
+            <button
+                type="button"
+                class="btn btn-link btn-sm p-0 o_bista_components_btn"
+                title="Components"
+                t-on-click="openPopover"
+            >
+                <i class="fa fa-cubes"/>
+            </button>
+        </div>
+    </t>
+
+</templates>

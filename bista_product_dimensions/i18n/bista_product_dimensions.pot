@@ -1,0 +1,126 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* bista_product_dimensions
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-27 19:43+0000\n"
+"PO-Revision-Date: 2026-10-27 19:43+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: bista_product_dimensions
+#: model:ir.model.fields,field_description:bista_product_dimensions.field_product_product__bista_dimension_uom_name
+#: model:ir.model.fields,field_description:bista_product_dimensions.field_product_template__bista_dimension_uom_name
+msgid "Dimension Unit"
+msgstr ""
+
+#. module: bista_product_dimensions
+#: model:ir.model.fields,field_description:bista_product_dimensions.field_product_product__display_name
+#: model:ir.model.fields,field_description:bista_product_dimensions.field_product_template__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: bista_product_dimensions
+#: model:ir.model.fields,field_description:bista_product_dimensions.field_product_product__bista_has_dimensions
+#: model:ir.model.fields,field_description:bista_product_dimensions.field_product_template__bista_has_dimensions
+msgid "Has Dimensions"
+msgstr ""
+
+#. module: bista_product_dimensions
+#: model:ir.model.fields,field_description:bista_product_dimensions.field_product_product__bista_height
+#: model:ir.model.fields,field_description:bista_product_dimensions.field_product_template__bista_height
+msgid "Height"
+msgstr ""
+
+#. module: bista_product_dimensions
+#: model:ir.model.fields,help:bista_product_dimensions.field_product_product__bista_height
+#: model:ir.model.fields,help:bista_product_dimensions.field_product_template__bista_height
+msgid "Height in inches."
+msgstr ""
+
+#. module: bista_product_dimensions
+#: model:ir.model.fields,field_description:bista_product_dimensions.field_product_product__id
+#: model:ir.model.fields,field_description:bista_product_dimensions.field_product_template__id
+msgid "ID"
+msgstr ""
+
+#. module: bista_product_dimensions
+#. odoo-python
+#: code:addons/bista_product_dimensions/models/product_template.py:0
+msgid "Import Template for Products with Dimensions"
+msgstr ""
+
+#. module: bista_product_dimensions
+#: model:ir.model.fields,field_description:bista_product_dimensions.field_product_product__bista_length
+#: model:ir.model.fields,field_description:bista_product_dimensions.field_product_template__bista_length
+msgid "Length"
+msgstr ""
+
+#. module: bista_product_dimensions
+#: model:ir.model.fields,help:bista_product_dimensions.field_product_product__bista_length
+#: model:ir.model.fields,help:bista_product_dimensions.field_product_template__bista_length
+msgid "Length in inches."
+msgstr ""
+
+#. module: bista_product_dimensions
+#: model_terms:ir.ui.view,arch_db:bista_product_dimensions.product_search_form_view_bista_dimensions
+#: model_terms:ir.ui.view,arch_db:bista_product_dimensions.product_template_search_view_bista_dimensions
+msgid "Missing Dimensions"
+msgstr ""
+
+#. module: bista_product_dimensions
+#: model:ir.model,name:bista_product_dimensions.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: bista_product_dimensions
+#: model:ir.model,name:bista_product_dimensions.model_product_product
+msgid "Product Variant"
+msgstr ""
+
+#. module: bista_product_dimensions
+#: model:ir.model.constraint,message:bista_product_dimensions.constraint_product_product_bista_height_positive
+#: model:ir.model.constraint,message:bista_product_dimensions.constraint_product_template_bista_height_positive
+msgid "The height cannot be negative."
+msgstr ""
+
+#. module: bista_product_dimensions
+#: model:ir.model.constraint,message:bista_product_dimensions.constraint_product_product_bista_length_positive
+#: model:ir.model.constraint,message:bista_product_dimensions.constraint_product_template_bista_length_positive
+msgid "The length cannot be negative."
+msgstr ""
+
+#. module: bista_product_dimensions
+#: model:ir.model.constraint,message:bista_product_dimensions.constraint_product_product_bista_width_positive
+#: model:ir.model.constraint,message:bista_product_dimensions.constraint_product_template_bista_width_positive
+msgid "The width cannot be negative."
+msgstr ""
+
+#. module: bista_product_dimensions
+#: model:ir.model.fields,help:bista_product_dimensions.field_product_template__bista_has_dimensions
+msgid "True when every variant has length, width and height set."
+msgstr ""
+
+#. module: bista_product_dimensions
+#: model:ir.model.fields,help:bista_product_dimensions.field_product_product__bista_has_dimensions
+msgid "True when length, width and height are all set (greater than zero)."
+msgstr ""
+
+#. module: bista_product_dimensions
+#: model:ir.model.fields,field_description:bista_product_dimensions.field_product_product__bista_width
+#: model:ir.model.fields,field_description:bista_product_dimensions.field_product_template__bista_width
+msgid "Width"
+msgstr ""
+
+#. module: bista_product_dimensions
+#: model:ir.model.fields,help:bista_product_dimensions.field_product_product__bista_width
+#: model:ir.model.fields,help:bista_product_dimensions.field_product_template__bista_width
+msgid "Width in inches."
+msgstr ""

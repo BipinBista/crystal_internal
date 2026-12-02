@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="media_3d_viewer" name="3D Attachment Viewer">
+        <html>
+            <head>
+                <meta charset="utf-8"/>
+                <title t-esc="attachment_name"/>
+                <script type="importmap">
+                    {
+                        "imports": {
+                            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+                        }
+                    }
+                </script>
+                <style>
+                    html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1a2e; }
+                    #canvas-container { width: 100%; height: 100%; }
+                    #loading { color: #fff; font-family: sans-serif; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+                </style>
+            </head>
+            <body>
+                <div id="loading">Loading 3D model...</div>
+                <div id="canvas-container"></div>
+                <script type="module">
+                    import * as THREE from 'three';
+                    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+                    import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+                    import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+                    import { ColladaLoader } from 'three/addons/loaders/ColladaLoader.js';
+                    import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+
+                    const modelUrl = "<t t-esc="model_url"/>";
+                    const fileExt = "<t t-esc="file_ext"/>";
+
+                    const container = document.getElementById('canvas-container');
+                    const scene = new THREE.Scene();
+                    scene.background = new THREE.Color(0x1a1a2e);
+                    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 10000);
+                    camera.position.set(120, 120, 120);
+                    const renderer = new THREE.WebGLRenderer({ antialias: true });
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                    container.appendChild(renderer.domElement);
+                    const controls = new OrbitControls(camera, renderer.domElement);
+                    controls.enableDamping = true;
+                    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+                    const dir = new THREE.DirectionalLight(0xffffff, 0.9);
+                    dir.position.set(100, 200, 100);
+                    scene.add(dir);
+
+                    function fitObject(obj) {
+                        const box = new THREE.Box3().setFromObject(obj);
+                        const size = box.getSize(new THREE.Vector3());
+                        const center = box.getCenter(new THREE.Vector3());
+                        obj.position.sub(center);
+                        const maxDim = Math.max(size.x, size.y, size.z) || 1;
+                        obj.scale.setScalar(100 / maxDim);
+                        controls.target.set(0, 0, 0);
+                        controls.update();
+                    }
+
+                    function onLoaded(object) {
+                        document.getElementById('loading').style.display = 'none';
+                        scene.add(object);
+                        fitObject(object);
+                    }
+
+                    fetch(modelUrl, { credentials: 'include' })
+                        .then((r) => {
+                            if (!r.ok) throw new Error('load failed');
+                            return r.arrayBuffer();
+                        })
+                        .then((buffer) => {
+                            if (fileExt === 'stl') {
+                                const geom = new STLLoader().parse(buffer);
+                                const mesh = new THREE.Mesh(
+                                    geom,
+                                    new THREE.MeshPhongMaterial({ color: 0x6699cc, specular: 0x111111, shininess: 200 })
+                                );
+                                onLoaded(mesh);
+                            } else if (fileExt === 'obj') {
+                                const text = new TextDecoder().decode(buffer);
+                                onLoaded(new OBJLoader().parse(text));
+                            } else if (fileExt === 'dae') {
+                                const text = new TextDecoder().decode(buffer);
+                                const collada = new ColladaLoader().parse(text);
+                                onLoaded(collada.scene);
+                            } else if (fileExt === 'fbx') {
+                                onLoaded(new FBXLoader().parse(buffer, ''));
+                            } else if (fileExt === 'stp' || fileExt === 'step') {
+                                document.getElementById('loading').textContent =
+                                    'STEP preview in browser is not supported; download the file or use a CAD tool.';
+                            } else {
+                                document.getElementById('loading').textContent = 'Unsupported 3D format';
+                            }
+                        })
+                        .catch(() => {
+                            document.getElementById('loading').textContent = 'Could not load model';
+                        });
+
+                    function animate() {
+                        requestAnimationFrame(animate);
+                        controls.update();
+                        renderer.render(scene, camera);
+                    }
+                    animate();
+                    window.addEventListener('resize', () => {
+                        camera.aspect = window.innerWidth / window.innerHeight;
+                        camera.updateProjectionMatrix();
+                        renderer.setSize(window.innerWidth, window.innerHeight);
+                    });
+                </script>
+            </body>
+        </html>
+    </template>
+</odoo>
