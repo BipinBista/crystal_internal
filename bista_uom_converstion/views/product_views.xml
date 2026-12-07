@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_template_form_view_bista_uom_converstion" model="ir.ui.view">
+        <field name="name">product.template.form.bista.uom.converstion</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='weight']" position="inside">
+                <field name="bista_show_weight_conversion" invisible="1"/>
+                <field name="bista_uom_weight_alt_label" invisible="1"/>
+                <span invisible="not bista_show_weight_conversion" class="text-muted mx-2">⇄</span>
+                <field
+                    name="bista_uom_weight_converted"
+                    invisible="not bista_show_weight_conversion"
+                    readonly="1"
+                    class="oe_inline text-muted"
+                    style="max-width: 7rem;"
+                />
+                <span
+                    invisible="not bista_show_weight_conversion"
+                    class="text-muted ms-1"
+                >
+                    <field name="bista_uom_weight_alt_label" nolabel="1" readonly="1" class="oe_inline"/>
+                </span>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_variant_easy_edit_view_bista_uom_converstion" model="ir.ui.view">
+        <field name="name">product.product.easy.edit.bista.uom.converstion</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_variant_easy_edit_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='weight']//field[@name='weight']/.." position="inside">
+                <field name="bista_show_weight_conversion" invisible="1"/>
+                <field name="bista_uom_weight_alt_label" invisible="1"/>
+                <span invisible="not bista_show_weight_conversion" class="text-muted mx-2">⇄</span>
+                <field
+                    name="bista_uom_weight_converted"
+                    invisible="not bista_show_weight_conversion"
+                    readonly="1"
+                    class="oe_inline"
+                />
+                <field
+                    name="bista_uom_weight_alt_label"
+                    invisible="not bista_show_weight_conversion"
+                    nolabel="1"
+                    readonly="1"
+                    class="oe_inline text-muted ms-1"
+                />
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
