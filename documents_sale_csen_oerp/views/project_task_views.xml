@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Inherit Project Tast Form-->
+    <record id="project_task_form_documents_sale_csen_oerp" model="ir.ui.view">
+        <field name="name">project.task.form.documents.sale.csen.oerp</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2" />
+        <field name="priority">110</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="documents_folder_id" invisible="1" />
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_documents_sale" type="object" class="oe_stat_button" icon="fa-folder-open" invisible="not documents_folder_id">
+                    <field name="document_count" widget="statinfo" string="Documents" />
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

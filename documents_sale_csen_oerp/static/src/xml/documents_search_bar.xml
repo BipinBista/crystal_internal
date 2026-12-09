@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="documents_sale_csen_oerp.SearchBar.QuickSearchItems" t-inherit="web.SearchBar.QuickSearchItems" t-inherit-mode="extension">
+        <xpath expr="//a[@href='#'][@t-on-click.prevent]" position="before">
+            <t t-if="item.csenTree">
+                <a
+                    t-if="item.hasChildren"
+                    t-att-class="{ o_expand: true }"
+                    href="#"
+                    t-on-click.stop.prevent="() => this.csenOnTreeCaret(item)"
+                >
+                    <i t-attf-class="fa fa-caret-{{ item.isExpanded ? 'down' : 'right' }}"/>
+                </a>
+                <span
+                    t-att-style="'padding-left:' + ((item.csenDepth || 0) * 14 + (item.hasChildren ? 0 : 18)) + 'px'"
+                    class="text-truncate"
+                    t-att-title="item.label"
+                >
+                    <t t-if="item.csenNodeType === 'document'">
+                        <i class="fa fa-file-o me-1 opacity-75"/>
+                    </t>
+                    <t t-else="">
+                        <i class="fa fa-folder-o me-1 opacity-75"/>
+                    </t>
+                    <t t-esc="item.label"/>
+                </span>
+            </t>
+        </xpath>
+        <xpath expr="//a[@href='#'][@t-on-click.prevent]" position="attributes">
+            <attribute name="t-if">!item.csenTree</attribute>
+        </xpath>
+    </t>
+
+</templates>

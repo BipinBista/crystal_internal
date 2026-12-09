@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="document_view_search_sale_year_csen" model="ir.ui.view">
+        <field name="name">documents.document.search.sale.year.csen</field>
+        <field name="model">documents.document</field>
+        <field name="inherit_id" ref="documents.document_view_search"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field
+                    name="folder_path"
+                    string="Folder path"
+                    filter_domain="['|', ('folder_path', 'ilike', self), ('name', 'ilike', self)]"
+                />
+            </field>
+        </field>
+    </record>
+
+    <record id="document_view_list_sale_year_csen" model="ir.ui.view">
+        <field name="name">documents.document.list.sale.year.csen</field>
+        <field name="model">documents.document</field>
+        <field name="inherit_id" ref="documents.documents_view_list_main"/>
+        <field name="arch" type="xml">
+            <field name="folder_id" position="after">
+                <field name="folder_path" optional="show"/>
+            </field>
+        </field>
+    </record>
+</odoo>

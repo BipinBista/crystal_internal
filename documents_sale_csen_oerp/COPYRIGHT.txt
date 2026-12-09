@@ -1,0 +1,9 @@
+
+All files are
+
+  Copyright (c) 2026 OERP Canada
+
+and published under the OERP Canada License,
+as described in the LICENSE file.
+
+
