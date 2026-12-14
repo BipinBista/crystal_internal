@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="task_type_edit_prepaid_program" model="ir.ui.view">
+        <field name="name">project.task.type.form.prepaid.program</field>
+        <field name="model">project.task.type</field>
+        <field name="inherit_id" ref="project.task_type_edit"/>
+        <field name="arch" type="xml">
+            <field name="fold" position="after">
+                <field name="is_proof_approved_stage"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_prepaid_program" model="ir.ui.view">
+        <field name="name">purchase.order.form.prepaid.program</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <field name="partner_ref" position="after">
+                <field name="program_id" readonly="state not in ('draft', 'sent')" options="{'no_create': True}"/>
+            </field>
+        </field>
+    </record>
+</odoo>

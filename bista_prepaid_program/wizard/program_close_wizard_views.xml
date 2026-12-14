@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="program_close_wizard_form" model="ir.ui.view">
+        <field name="name">program.close.wizard.form</field>
+        <field name="model">program.close.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Close Program">
+                <group>
+                    <group>
+                        <field name="program_id"/>
+                        <field name="remaining_qty"/>
+                        <field name="prepaid_balance"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="held_summary" readonly="1"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="leftover_action" widget="radio"/>
+                    <field name="credit_qty" invisible="leftover_action != 'return_credit'"
+                           required="leftover_action == 'return_credit'"/>
+                    <field name="credit_amount" invisible="leftover_action != 'return_credit'"/>
+                    <field name="reason" placeholder="e.g. All quantity released / client agreed to early close"/>
+                </group>
+                <footer>
+                    <button name="action_close" type="object" string="Close Program" class="btn-primary"/>
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

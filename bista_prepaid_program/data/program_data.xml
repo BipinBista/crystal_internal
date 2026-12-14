@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="project_artwork_proofs" model="project.project">
+            <field name="name">Artwork Proofs</field>
+            <field name="allow_billable" eval="True"/>
+        </record>
+
+        <record id="task_stage_artwork_needed" model="project.task.type">
+            <field name="name">Artwork Needed</field>
+            <field name="sequence">1</field>
+            <field name="project_ids" eval="[(4, ref('project_artwork_proofs'))]"/>
+        </record>
+        <record id="task_stage_proof_sent" model="project.task.type">
+            <field name="name">Proof Sent to Client</field>
+            <field name="sequence">2</field>
+            <field name="project_ids" eval="[(4, ref('project_artwork_proofs'))]"/>
+        </record>
+        <record id="task_stage_changes_requested" model="project.task.type">
+            <field name="name">Changes Requested</field>
+            <field name="sequence">3</field>
+            <field name="project_ids" eval="[(4, ref('project_artwork_proofs'))]"/>
+        </record>
+        <record id="task_stage_proof_approved" model="project.task.type">
+            <field name="name">Proof Approved</field>
+            <field name="sequence">4</field>
+            <field name="fold" eval="True"/>
+            <field name="is_proof_approved_stage" eval="True"/>
+            <field name="project_ids" eval="[(4, ref('project_artwork_proofs'))]"/>
+        </record>
+
+        <record id="product_artwork_proof" model="product.product">
+            <field name="name">Artwork &amp; Proof</field>
+            <field name="type">service</field>
+            <field name="list_price">0.0</field>
+            <field name="invoice_policy">order</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="service_tracking">task_global_project</field>
+            <field name="project_id" ref="project_artwork_proofs"/>
+        </record>
+
+    <record id="ir_cron_program_aging" model="ir.cron">
+        <field name="name">Prepaid Programs: follow-up of idle and expired programs</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_program_aging()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+    </data>
+</odoo>

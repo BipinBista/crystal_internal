@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_production_form_view_prepaid_program" model="ir.ui.view">
+        <field name="name">mrp.production.form.prepaid.program</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning mb-0 text-center" role="alert"
+                     invisible="not release_id or proof_state == 'approved' or state in ('done', 'cancel')">
+                    Waiting for proof approval on release <field name="release_id" readonly="1" class="fw-bold"/>.
+                    Production cannot start yet.
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Personalization" name="program_personalization" invisible="not release_id">
+                    <group>
+                        <group>
+                            <field name="release_id"/>
+                            <field name="program_id"/>
+                            <field name="release_client_po"/>
+                            <field name="release_partner_shipping_id"/>
+                            <field name="proof_state"/>
+                        </group>
+                        <group>
+                            <field name="artwork_attachment_ids" widget="many2many_binary" readonly="1"/>
+                        </group>
+                    </group>
+                    <label for="engraving_text"/>
+                    <field name="engraving_text" readonly="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mrp_production_tree_view_prepaid_program" model="ir.ui.view">
+        <field name="name">mrp.production.list.prepaid.program</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="product_id" position="after">
+                <field name="program_id" optional="hide"/>
+                <field name="release_id" optional="show"/>
+                <field name="proof_state" optional="show" widget="badge"
+                       decoration-warning="proof_state == 'pending'"
+                       decoration-success="proof_state == 'approved'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_mrp_production_filter_prepaid_program" model="ir.ui.view">
+        <field name="name">mrp.production.search.prepaid.program</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.view_mrp_production_filter"/>
+        <field name="arch" type="xml">
+            <field name="product_id" position="after">
+                <field name="program_id"/>
+                <field name="release_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

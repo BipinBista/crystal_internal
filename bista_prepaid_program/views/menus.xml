@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_prepaid_programs" name="Prepaid Programs"
+              parent="sale.sale_order_menu" action="action_prepaid_programs" sequence="25"/>
+    <menuitem id="menu_program_releases" name="Program Releases"
+              parent="sale.sale_order_menu" action="action_program_releases" sequence="26"/>
+</odoo>
